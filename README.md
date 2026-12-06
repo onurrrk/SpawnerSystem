@@ -131,7 +131,6 @@ The language can be easily selected from the **config file**, and all translatio
 | `/spsystem givespawner <player> <mob\|item> <type> [amount]` | spawner.admin | Gives a mob spawner or an item spawner to a player | `/sps givespawner <player> <mob\|item> <type> [amount]` |
 | `/spsystem givebooster <player> <range> <delay-seconds> <xp-percent> <minutes\|unlimited> [amount]` | spawner.admin | Gives spawner booster tickets to a player | `/sps givebooster <player> <range> <delay-seconds> <xp-percent> <minutes\|unlimited> [amount]` |
 ## 🏷️ Placeholders
-Use these placeholders in the `spawnable-status` lines of the language files (`/plugins/SpawnerSystem/languages`):
 
 | Placeholder | Description |
 |-------------|-------------|
