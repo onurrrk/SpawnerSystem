@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Spawner հոլոգրամի կարգավորումներ
 # =========================================
+# Ստորև յուրաքանչյուր տող spawner-ի վերևի հոլոգրամի մեկ տողն է։ Հասանելի placeholder-ներ՝
+#   %type%          -> spawner-ի մոբի կամ իրի անունը (Zombie, Iron Ingot, ...)
+#   %mode%          -> կոտրելու եղանակը (classic / advanced)
+#   %status%        -> ցուցիչ՝ աշխատում է (✓) կամ արգելափակված է (!)
+#   %stack%         -> այս բլոկում միավորված spawner-ների քանակը
+#   %max_stack%     -> առավելագույն stack-ի չափը (spawner-stacking.max-stack, ∞ եթե սահմանափակում չկա)
+#   %xp%            -> spawner-ում պահված XP-ն (կրճատ՝ 19.4K)
+#   %max_xp%        -> առավելագույն XP, որ spawner-ը կարող է պահել (spawner-storage.max-xp-per-spawner x stack, ∞ եթե սահմանափակում չկա)
+#   %xp_percent%    -> XP պահոցի լրացվածության տոկոսը (0-100)
+#   %slots_used%    -> օգտագործված պահոցի բջիջները (կրճատ՝ 5.8K)
+#   %slots_max%     -> պահոցի բջիջների ընդհանուր քանակը (max-pages x stack x 45)
+#   %slots_percent% -> իրերի պահոցի լրացվածության տոկոսը (0-100)
+#   %boosters%      -> spawner-ի վրա ակտիվ booster-ների քանակը
+#   %delay%         -> spawn-ի իրական ուշացումը վայրկյաններով (booster-ներով հանդերձ)
+#   %range%         -> ակտիվացման իրական շառավիղը բլոկներով (booster-ներով հանդերձ)
+# Մեծ թվերը կրճատվում են ստորև "number-format"-ի վերջածանցներով (K, M, B, T)։
+# Եթե պահոցը կամ XP Vacuum-ն անջատված է, համապատասխան արժեքները ցույց են տալիս 0։
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AFԿարող է կոտրվել՝ %mode%"
-  - "&#9CA3AFՄենյուն բացելու համար կծկվեք և աջ սեղմեք"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Իրեր: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Mob հոլոգրամի կարգավորումներ

@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Spawner Hologram Ayarları
 # =========================================
+# Aşağıdakı hər sətir spawnerin üstündəki hologramın bir sətridir. İstifadə edə biləcəyin placeholder-lər:
+#   %type%          -> spawnerin mob və ya əşya adı (Zombie, Iron Ingot, ...)
+#   %mode%          -> qırma üsulu (classic / advanced)
+#   %status%        -> göstərici: işləyir (✓) və ya bloklanıb (!)
+#   %stack%         -> bu blokda birləşdirilmiş spawner sayı
+#   %max_stack%     -> maksimum stack ölçüsü (spawner-stacking.max-stack, limitsizdirsə ∞)
+#   %xp%            -> spawnerdə toplanmış XP (qısaldılmış: 19.4K)
+#   %max_xp%        -> spawnerin saxlaya biləcəyi maksimum XP (spawner-storage.max-xp-per-spawner x stack, limitsizdirsə ∞)
+#   %xp_percent%    -> XP anbarının dolma faizi (0-100)
+#   %slots_used%    -> istifadə olunan anbar yuvaları (qısaldılmış: 5.8K)
+#   %slots_max%     -> ümumi anbar yuvası sayı (max-pages x stack x 45)
+#   %slots_percent% -> əşya anbarının dolma faizi (0-100)
+#   %boosters%      -> spawner üzərindəki aktiv booster sayı
+#   %delay%         -> real spawn gecikməsi saniyə ilə (booster daxil)
+#   %range%         -> real aktivləşmə məsafəsi blokla (booster daxil)
+# Böyük ədədlər aşağıdakı "number-format" şəkilçiləri ilə qısaldılır (K, M, B, T).
+# Anbar və ya XP Vacuum söndürülübsə, əlaqəli dəyərlər 0 göstərir.
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AF%mode% ilə qırmaq olar"
-  - "&#9CA3AFMenyunu açmaq üçün çömbəlüb sağ klikləyin"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Əşyalar: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
   
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Mob Hologram Ayarları

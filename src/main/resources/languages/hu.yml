@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Spawner hologram beállítások
 # =========================================
+# Az alábbi sorok mindegyike a spawner feletti hologram egy sora. Használható helyőrzők:
+#   %type%          -> a spawner mobjának vagy tárgyának neve (Zombie, Iron Ingot, ...)
+#   %mode%          -> a feltörés módja (classic / advanced)
+#   %status%        -> jelző: működik (✓) vagy blokkolt (!)
+#   %stack%         -> az ebben a blokkban egyesített spawnerek száma
+#   %max_stack%     -> maximális halomméret (spawner-stacking.max-stack, ∞ ha korlátlan)
+#   %xp%            -> a spawnerben tárolt XP (rövidítve: 19.4K)
+#   %max_xp%        -> a spawner által tárolható legtöbb XP (spawner-storage.max-xp-per-spawner x halom, ∞ ha korlátlan)
+#   %xp_percent%    -> az XP-tároló telítettsége százalékban (0-100)
+#   %slots_used%    -> használt tárolóhelyek (rövidítve: 5.8K)
+#   %slots_max%     -> összes tárolóhely (max-pages x halom x 45)
+#   %slots_percent% -> a tárgytároló telítettsége százalékban (0-100)
+#   %boosters%      -> a spawneren lévő aktív boosterek száma
+#   %delay%         -> tényleges spawn-késleltetés másodpercben (boosterekkel együtt)
+#   %range%         -> tényleges aktiválási hatótáv blokkban (boosterekkel együtt)
+# A nagy számokat az alábbi "number-format" utótagjai rövidítik (K, M, B, T).
+# Ha a tároló vagy az XP Vacuum ki van kapcsolva, a hozzájuk tartozó értékek 0-t mutatnak.
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AFTörhető %mode% használatával"
-  - "&#9CA3AFGuggolj és jobb klikk a menü megnyitásához"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Tárgyak: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Mob Hologram Beállítások

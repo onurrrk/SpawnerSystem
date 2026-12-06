@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # 刷怪笼全息显示设置
 # =========================================
+# 下面每一行都是刷怪笼上方全息图的一行。可用的占位符:
+#   %type%          -> 刷怪笼的生物或物品名称 (Zombie, Iron Ingot, ...)
+#   %mode%          -> 破坏方式 (classic / advanced)
+#   %status%        -> 状态指示: 运行中 (✓) 或被阻塞 (!)
+#   %stack%         -> 此方块中合并的刷怪笼数量
+#   %max_stack%     -> 最大堆叠数 (spawner-stacking.max-stack,无限制时为 ∞)
+#   %xp%            -> 刷怪笼中储存的经验 (缩写: 19.4K)
+#   %max_xp%        -> 刷怪笼最多可储存的经验 (spawner-storage.max-xp-per-spawner × 堆叠数,无限制时为 ∞)
+#   %xp_percent%    -> 经验仓库的占用百分比 (0-100)
+#   %slots_used%    -> 已使用的仓库槽位 (缩写: 5.8K)
+#   %slots_max%     -> 仓库槽位总数 (max-pages × 堆叠数 × 45)
+#   %slots_percent% -> 物品仓库的占用百分比 (0-100)
+#   %boosters%      -> 刷怪笼上生效的加速器数量
+#   %delay%         -> 实际生成间隔,单位秒 (含加速器)
+#   %range%         -> 实际激活范围,单位方块 (含加速器)
+# 较大的数字会使用下方 "number-format" 的后缀缩写 (K, M, B, T)。
+# 如果仓库或经验吸取已关闭,相关数值会显示 0。
 spawnable-status:
-  - "&#4ADE80%type% 刷怪笼"
-  - "&#9CA3AF可用 %mode% 破坏"
-  - "&#9CA3AF蹲下并右键单击以打开菜单"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% 刷怪笼"
+  - "&#9CA3AF▪ 经验: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ 物品: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # 生物全息显示设置

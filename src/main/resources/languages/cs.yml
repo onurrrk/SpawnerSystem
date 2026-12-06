@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Nastavení hologramu spawneru
 # =========================================
+# Každý řádek níže je jeden řádek hologramu nad spawnerem. Dostupné zástupné symboly:
+#   %type%          -> název moba nebo předmětu spawneru (Zombie, Iron Ingot, ...)
+#   %mode%          -> způsob zničení (classic / advanced)
+#   %status%        -> indikátor: funguje (✓) nebo je blokován (!)
+#   %stack%         -> počet spojených spawnerů v tomto bloku
+#   %max_stack%     -> maximální velikost stacku (spawner-stacking.max-stack, ∞ pokud neomezeno)
+#   %xp%            -> XP uložené ve spawneru (zkráceně: 19.4K)
+#   %max_xp%        -> maximální XP, které spawner pojme (spawner-storage.max-xp-per-spawner x stack, ∞ pokud neomezeno)
+#   %xp_percent%    -> zaplnění úložiště XP v procentech (0-100)
+#   %slots_used%    -> využité sloty úložiště (zkráceně: 5.8K)
+#   %slots_max%     -> celkový počet slotů úložiště (max-pages x stack x 45)
+#   %slots_percent% -> zaplnění úložiště předmětů v procentech (0-100)
+#   %boosters%      -> počet aktivních boosterů na spawneru
+#   %delay%         -> skutečná prodleva spawnu v sekundách (včetně boosterů)
+#   %range%         -> skutečný dosah aktivace v blocích (včetně boosterů)
+# Velká čísla se zkracují příponami z "number-format" níže (K, M, B, T).
+# Pokud je úložiště nebo XP Vacuum vypnuto, příslušné hodnoty ukazují 0.
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AFLze zničit pomocí %mode%"
-  - "&#9CA3AFPřikrč se a klikni pravým tlačítkem pro otevření menu"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Předměty: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Nastavení Hologramu Moba

@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Spawner Hologram Instellingen
 # =========================================
+# Elke regel hieronder is een regel van het hologram boven de spawner. Beschikbare placeholders:
+#   %type%          -> naam van de mob of het item van de spawner (Zombie, Iron Ingot, ...)
+#   %mode%          -> manier om hem te breken (classic / advanced)
+#   %status%        -> indicator: werkt (✓) of geblokkeerd (!)
+#   %stack%         -> aantal samengevoegde spawners in dit blok
+#   %max_stack%     -> maximale stapelgrootte (spawner-stacking.max-stack, ∞ als onbeperkt)
+#   %xp%            -> XP opgeslagen in de spawner (afgekort: 19.4K)
+#   %max_xp%        -> maximale XP die de spawner kan opslaan (spawner-storage.max-xp-per-spawner x stapel, ∞ als onbeperkt)
+#   %xp_percent%    -> vulpercentage van de XP-opslag (0-100)
+#   %slots_used%    -> gebruikte opslagplekken (afgekort: 5.8K)
+#   %slots_max%     -> totaal aantal opslagplekken (max-pages x stapel x 45)
+#   %slots_percent% -> vulpercentage van de itemopslag (0-100)
+#   %boosters%      -> aantal actieve boosters op de spawner
+#   %delay%         -> werkelijke spawnvertraging in seconden (inclusief boosters)
+#   %range%         -> werkelijk activatiebereik in blokken (inclusief boosters)
+# Grote getallen worden afgekort met de achtervoegsels van "number-format" hieronder (K, M, B, T).
+# Als de opslag of de XP Vacuum uit staat, tonen de bijbehorende waarden 0.
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AFKan worden gebroken met %mode%"
-  - "&#9CA3AFBukken en rechtsklik om het menu te openen"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Items: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Mob Hologram Instellingen

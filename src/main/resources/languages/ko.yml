@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # 스포너 홀로그램 설정
 # =========================================
+# 아래 각 줄은 스포너 위에 표시되는 홀로그램의 한 줄입니다. 사용할 수 있는 플레이스홀더:
+#   %type%          -> 스포너의 몹 또는 아이템 이름 (Zombie, Iron Ingot, ...)
+#   %mode%          -> 부수는 방법 (classic / advanced)
+#   %status%        -> 상태 표시: 작동 중 (✓) 또는 막힘 (!)
+#   %stack%         -> 이 블록에 합쳐진 스포너 수
+#   %max_stack%     -> 최대 스택 크기 (spawner-stacking.max-stack, 무제한이면 ∞)
+#   %xp%            -> 스포너에 저장된 경험치 (축약: 19.4K)
+#   %max_xp%        -> 스포너가 저장할 수 있는 최대 경험치 (spawner-storage.max-xp-per-spawner × 스택 수, 무제한이면 ∞)
+#   %xp_percent%    -> 경험치 저장소가 찬 비율 (0-100)
+#   %slots_used%    -> 사용 중인 저장 슬롯 (축약: 5.8K)
+#   %slots_max%     -> 전체 저장 슬롯 (max-pages × 스택 수 × 45)
+#   %slots_percent% -> 아이템 저장소가 찬 비율 (0-100)
+#   %boosters%      -> 스포너에서 활성화된 부스터 수
+#   %delay%         -> 실제 스폰 지연 시간(초, 부스터 포함)
+#   %range%         -> 실제 활성화 범위(블록, 부스터 포함)
+# 큰 숫자는 아래 "number-format"의 접미사로 축약됩니다 (K, M, B, T).
+# 저장소나 XP 청소기가 꺼져 있으면 관련 값은 0으로 표시됩니다.
 spawnable-status:
-  - "&#4ADE80%type% 스포너"
-  - "&#9CA3AF%mode%으로 부술 수 있음"
-  - "&#9CA3AF웅크리고 우클릭하여 메뉴를 여세요"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% 스포너"
+  - "&#9CA3AF▪ 경험치: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ 아이템: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # 몹 홀로그램 설정

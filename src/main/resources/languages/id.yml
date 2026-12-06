@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Pengaturan Hologram Spawner
 # =========================================
+# Setiap baris di bawah adalah satu baris hologram di atas spawner. Placeholder yang bisa dipakai:
+#   %type%          -> nama mob atau item spawner (Zombie, Iron Ingot, ...)
+#   %mode%          -> cara menghancurkannya (classic / advanced)
+#   %status%        -> indikator: berfungsi (✓) atau terblokir (!)
+#   %stack%         -> jumlah spawner yang digabung di blok ini
+#   %max_stack%     -> ukuran tumpukan maksimum (spawner-stacking.max-stack, ∞ jika tanpa batas)
+#   %xp%            -> XP yang tersimpan di spawner (disingkat: 19.4K)
+#   %max_xp%        -> XP maksimum yang dapat ditampung spawner (spawner-storage.max-xp-per-spawner x tumpukan, ∞ jika tanpa batas)
+#   %xp_percent%    -> persentase isi penyimpanan XP (0-100)
+#   %slots_used%    -> slot penyimpanan terpakai (disingkat: 5.8K)
+#   %slots_max%     -> total slot penyimpanan (max-pages x tumpukan x 45)
+#   %slots_percent% -> persentase isi penyimpanan item (0-100)
+#   %boosters%      -> jumlah booster aktif pada spawner
+#   %delay%         -> jeda spawn sebenarnya dalam detik (termasuk booster)
+#   %range%         -> jangkauan aktivasi sebenarnya dalam blok (termasuk booster)
+# Angka besar disingkat dengan akhiran dari "number-format" di bawah (K, M, B, T).
+# Jika penyimpanan atau XP Vacuum nonaktif, nilai terkait menampilkan 0.
 spawnable-status:
-  - "&#4ADE80Spawner %type%"
-  - "&#9CA3AFDapat dihancurkan dengan %mode%"
-  - "&#9CA3AFBerjongkok dan klik kanan untuk membuka menu"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80Spawner %type%"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Item: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Pengaturan Hologram Mob

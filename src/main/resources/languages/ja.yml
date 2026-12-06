@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # スポナー ホログラム設定
 # =========================================
+# 以下の各行は、スポナーの上に表示されるホログラムの1行です。使用できるプレースホルダー:
+#   %type%          -> スポナーのモブまたはアイテムの名前 (Zombie, Iron Ingot, ...)
+#   %mode%          -> 壊し方 (classic / advanced)
+#   %status%        -> 状態表示: 稼働中 (✓) または停止中 (!)
+#   %stack%         -> このブロックに統合されたスポナーの数
+#   %max_stack%     -> スタックの最大数 (spawner-stacking.max-stack、無制限の場合は ∞)
+#   %xp%            -> スポナーに貯まっている経験値 (短縮表示: 19.4K)
+#   %max_xp%        -> スポナーが保持できる最大経験値 (spawner-storage.max-xp-per-spawner × スタック数、無制限の場合は ∞)
+#   %xp_percent%    -> 経験値ストレージの使用率 (0-100)
+#   %slots_used%    -> 使用中のストレージスロット数 (短縮表示: 5.8K)
+#   %slots_max%     -> ストレージスロットの合計数 (max-pages × スタック数 × 45)
+#   %slots_percent% -> アイテムストレージの使用率 (0-100)
+#   %boosters%      -> スポナーで有効なブースターの数
+#   %delay%         -> 実際のスポーン間隔(秒、ブースター込み)
+#   %range%         -> 実際の起動範囲(ブロック、ブースター込み)
+# 大きな数値は下の "number-format" の接尾辞で短縮されます (K, M, B, T)。
+# ストレージまたはXPバキュームが無効の場合、関連する値は 0 と表示されます。
 spawnable-status:
-  - "&#4ADE80%type% スポナー"
-  - "&#9CA3AF%mode% で壊すことができます"
-  - "&#9CA3AFしゃがんで右クリックでメニューを開きます"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% スポナー"
+  - "&#9CA3AF▪ 経験値: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ アイテム: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # モブ ホログラム設定

@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Ustawienia Hologramu Spawnera
 # =========================================
+# Każda poniższa linia to jedna linia hologramu nad spawnerem. Dostępne zmienne:
+#   %type%          -> nazwa moba lub przedmiotu spawnera (Zombie, Iron Ingot, ...)
+#   %mode%          -> sposób niszczenia (classic / advanced)
+#   %status%        -> wskaźnik: działa (✓) lub zablokowany (!)
+#   %stack%         -> liczba połączonych spawnerów w tym bloku
+#   %max_stack%     -> maksymalny rozmiar stosu (spawner-stacking.max-stack, ∞ jeśli bez limitu)
+#   %xp%            -> XP zgromadzone w spawnerze (skrócone: 19.4K)
+#   %max_xp%        -> maksymalne XP, jakie spawner może przechowywać (spawner-storage.max-xp-per-spawner x stos, ∞ jeśli bez limitu)
+#   %xp_percent%    -> procent zapełnienia magazynu XP (0-100)
+#   %slots_used%    -> zajęte miejsca w magazynie (skrócone: 5.8K)
+#   %slots_max%     -> wszystkie miejsca w magazynie (max-pages x stos x 45)
+#   %slots_percent% -> procent zapełnienia magazynu przedmiotów (0-100)
+#   %boosters%      -> liczba aktywnych boosterów na spawnerze
+#   %delay%         -> rzeczywiste opóźnienie spawnu w sekundach (z boosterami)
+#   %range%         -> rzeczywisty zasięg aktywacji w blokach (z boosterami)
+# Duże liczby są skracane przyrostkami z "number-format" poniżej (K, M, B, T).
+# Jeśli magazyn lub XP Vacuum jest wyłączony, powiązane wartości pokazują 0.
 spawnable-status:
-  - "&#4ADE80Spawner %type%"
-  - "&#9CA3AFMożna zniszczyć %mode%"
-  - "&#9CA3AFKucnij i kliknij prawym przyciskiem, aby otworzyć menu"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80Spawner %type%"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Przedmioty: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Ustawienia Hologramu Mobów

@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Cài Đặt Hologram Spawner
 # =========================================
+# Mỗi dòng bên dưới là một dòng của hologram phía trên spawner. Các placeholder có thể dùng:
+#   %type%          -> tên mob hoặc vật phẩm của spawner (Zombie, Iron Ingot, ...)
+#   %mode%          -> cách phá spawner (classic / advanced)
+#   %status%        -> biểu tượng: đang hoạt động (✓) hoặc bị chặn (!)
+#   %stack%         -> số spawner đã gộp trong khối này
+#   %max_stack%     -> kích thước chồng tối đa (spawner-stacking.max-stack, ∞ nếu không giới hạn)
+#   %xp%            -> XP đang lưu trong spawner (rút gọn: 19.4K)
+#   %max_xp%        -> XP tối đa spawner có thể chứa (spawner-storage.max-xp-per-spawner x chồng, ∞ nếu không giới hạn)
+#   %xp_percent%    -> mức đầy của kho XP theo phần trăm (0-100)
+#   %slots_used%    -> số ô kho đã dùng (rút gọn: 5.8K)
+#   %slots_max%     -> tổng số ô kho (max-pages x chồng x 45)
+#   %slots_percent% -> mức đầy của kho vật phẩm theo phần trăm (0-100)
+#   %boosters%      -> số booster đang hoạt động trên spawner
+#   %delay%         -> độ trễ spawn thực tế tính bằng giây (đã gồm booster)
+#   %range%         -> phạm vi kích hoạt thực tế tính bằng block (đã gồm booster)
+# Số lớn được rút gọn bằng hậu tố của "number-format" bên dưới (K, M, B, T).
+# Nếu kho hoặc XP Vacuum đang tắt, các giá trị liên quan hiển thị 0.
 spawnable-status:
-  - "&#4ADE80Spawner %type%"
-  - "&#9CA3AFCó thể phá bằng %mode%"
-  - "&#9CA3AFCúi xuống và nhấp chuột phải để mở menu"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80Spawner %type%"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Vật phẩm: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Cài Đặt Hologram Mob

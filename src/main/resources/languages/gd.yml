@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Suidheachaidhean Hologram Spawner
 # =========================================
+# Tha gach loidhne gu h-ìosal na loidhne den holagram os cionn an spawner. Placeholders a ghabhas cleachdadh:
+#   %type%          -> ainm a' mhob no an nì aig an spawner (Zombie, Iron Ingot, ...)
+#   %mode%          -> an dòigh air a bhriseadh (classic / advanced)
+#   %status%        -> comharra: ag obair (✓) no bacte (!)
+#   %stack%         -> an àireamh de spawners a chaidh a cho-aonadh sa bhloc seo
+#   %max_stack%     -> an ìre as motha den stack (spawner-stacking.max-stack, ∞ mura h-eil crìoch ann)
+#   %xp%            -> XP a tha air a stòradh san spawner (giorraichte: 19.4K)
+#   %max_xp%        -> an XP as motha as urrainn don spawner a chumail (spawner-storage.max-xp-per-spawner x stack, ∞ mura h-eil crìoch ann)
+#   %xp_percent%    -> dè cho làn 's a tha stòr an XP ann an sa cheud (0-100)
+#   %slots_used%    -> slotaichean stòraidh a tha ann an cleachdadh (giorraichte: 5.8K)
+#   %slots_max%     -> slotaichean stòraidh gu h-iomlan (max-pages x stack x 45)
+#   %slots_percent% -> dè cho làn 's a tha stòr nan nithean ann an sa cheud (0-100)
+#   %boosters%      -> an àireamh de bhoosters gnìomhach air an spawner
+#   %delay%         -> fìor dhàil an spawn ann an diogan (le boosters)
+#   %range%         -> fìor raon an gnìomhachaidh ann am bhlocaichean (le boosters)
+# Bidh àireamhan mòra air an giorrachadh leis na crìochnaidhean ann an "number-format" gu h-ìosal (K, M, B, T).
+# Ma tha an stòr no an XP Vacuum dheth, seallaidh na luachan co-cheangailte 0.
 spawnable-status:
-  - "&#4ADE80%type% Spawner" 
-  - "&#9CA3AFFaodar a bhriseadh le %mode%"
-  - "&#9CA3AFLùb is cliog deas gus am menu fhosgladh"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Nithean: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Suidheachaidhean Hologram Mob

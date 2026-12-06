@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Spawner Hologram Settings
 # =========================================
+# Each line below is one line of the hologram above the spawner. Placeholders you can use:
+#   %type%          -> mob or item name of the spawner (Zombie, Iron Ingot, ...)
+#   %mode%          -> the way to break it (classic / advanced)
+#   %status%        -> working (✓) or blocked (!) indicator
+#   %stack%         -> number of merged spawners in this block
+#   %max_stack%     -> maximum stack size (spawner-stacking.max-stack, ∞ if unlimited)
+#   %xp%            -> XP stored in the spawner (shortened: 19.4K)
+#   %max_xp%        -> maximum XP the spawner can hold (spawner-storage.max-xp-per-spawner x stack, ∞ if unlimited)
+#   %xp_percent%    -> how full the XP storage is (0-100)
+#   %slots_used%    -> used storage slots (shortened: 5.8K)
+#   %slots_max%     -> total storage slots (max-pages x stack x 45)
+#   %slots_percent% -> how full the item storage is (0-100)
+#   %boosters%      -> number of active boosters on the spawner
+#   %delay%         -> real spawn delay in seconds (boosters included)
+#   %range%         -> real activation range in blocks (boosters included)
+# Big numbers are shortened with the suffixes of "number-format" below (K, M, B, T).
+# If the storage or the XP Vacuum is off, the related values show 0.
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AFCan be broken with %mode%"
-  - "&#9CA3AFSneak and right-click to open the menu"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Items: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Mob Hologram Settings

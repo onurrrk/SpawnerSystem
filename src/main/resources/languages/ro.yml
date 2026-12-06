@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Setările Hologramelor pentru Spawnere
 # =========================================
+# Fiecare linie de mai jos este o linie a hologramei de deasupra spawnerului. Variabile disponibile:
+#   %type%          -> numele moburilor sau obiectului spawnerului (Zombie, Iron Ingot, ...)
+#   %mode%          -> modul de spargere (classic / advanced)
+#   %status%        -> indicator: funcționează (✓) sau blocat (!)
+#   %stack%         -> numărul de spawnere unite în acest bloc
+#   %max_stack%     -> dimensiunea maximă a stivei (spawner-stacking.max-stack, ∞ dacă este nelimitată)
+#   %xp%            -> XP stocat în spawner (prescurtat: 19.4K)
+#   %max_xp%        -> XP maxim pe care îl poate ține spawnerul (spawner-storage.max-xp-per-spawner x stivă, ∞ dacă este nelimitat)
+#   %xp_percent%    -> cât de plin este depozitul de XP, în procente (0-100)
+#   %slots_used%    -> sloturi de depozit folosite (prescurtat: 5.8K)
+#   %slots_max%     -> total sloturi de depozit (max-pages x stivă x 45)
+#   %slots_percent% -> cât de plin este depozitul de obiecte, în procente (0-100)
+#   %boosters%      -> numărul de boostere active pe spawner
+#   %delay%         -> întârzierea reală de spawn în secunde (cu boostere)
+#   %range%         -> raza reală de activare în blocuri (cu boostere)
+# Numerele mari sunt prescurtate cu sufixele din "number-format" de mai jos (K, M, B, T).
+# Dacă depozitul sau XP Vacuum este oprit, valorile asociate afișează 0.
 spawnable-status:
-  - "&#4ADE80Spawner %type%"
-  - "&#9CA3AFPoate fi spart cu %mode%"
-  - "&#9CA3AFAplecați-vă și faceți clic dreapta pentru a deschide meniul"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80Spawner %type%"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Obiecte: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Setări Hologram pentru Mob

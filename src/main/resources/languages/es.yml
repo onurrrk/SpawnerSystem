@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Configuración del holograma del Spawner
 # =========================================
+# Cada línea de abajo es una línea del holograma sobre el spawner. Marcadores disponibles:
+#   %type%          -> nombre del mob o del objeto del spawner (Zombie, Iron Ingot, ...)
+#   %mode%          -> forma de romperlo (classic / advanced)
+#   %status%        -> indicador: funcionando (✓) o bloqueado (!)
+#   %stack%         -> cantidad de spawners fusionados en este bloque
+#   %max_stack%     -> tamaño máximo de la pila (spawner-stacking.max-stack, ∞ si es ilimitado)
+#   %xp%            -> XP almacenada en el spawner (abreviada: 19.4K)
+#   %max_xp%        -> XP máxima que puede guardar el spawner (spawner-storage.max-xp-per-spawner x pila, ∞ si es ilimitado)
+#   %xp_percent%    -> porcentaje de llenado del almacén de XP (0-100)
+#   %slots_used%    -> ranuras de almacenamiento usadas (abreviado: 5.8K)
+#   %slots_max%     -> ranuras de almacenamiento totales (max-pages x pila x 45)
+#   %slots_percent% -> porcentaje de llenado del almacén de objetos (0-100)
+#   %boosters%      -> cantidad de boosters activos en el spawner
+#   %delay%         -> retraso real de generación en segundos (con boosters)
+#   %range%         -> alcance real de activación en bloques (con boosters)
+# Los números grandes se abrevian con los sufijos de "number-format" más abajo (K, M, B, T).
+# Si el almacén o el XP Vacuum están desactivados, los valores relacionados muestran 0.
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AFSe puede romper con %mode%"
-  - "&#9CA3AFAgáchate y haz clic derecho para abrir el menú"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Objetos: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Configuración de Holograma de Mob

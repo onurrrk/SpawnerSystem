@@ -35,14 +35,37 @@ spawner-item:
 # =========================================
 # Impostazioni ologramma dello Spawner
 # =========================================
+# Ogni riga qui sotto è una riga dell'ologramma sopra lo spawner. Segnaposto disponibili:
+#   %type%          -> nome del mob o dell'oggetto dello spawner (Zombie, Iron Ingot, ...)
+#   %mode%          -> modo di romperlo (classic / advanced)
+#   %status%        -> indicatore: funzionante (✓) o bloccato (!)
+#   %stack%         -> numero di spawner uniti in questo blocco
+#   %max_stack%     -> dimensione massima della pila (spawner-stacking.max-stack, ∞ se illimitata)
+#   %xp%            -> XP memorizzata nello spawner (abbreviata: 19.4K)
+#   %max_xp%        -> XP massima che lo spawner può contenere (spawner-storage.max-xp-per-spawner x pila, ∞ se illimitata)
+#   %xp_percent%    -> percentuale di riempimento del deposito XP (0-100)
+#   %slots_used%    -> slot di deposito usati (abbreviato: 5.8K)
+#   %slots_max%     -> slot di deposito totali (max-pages x pila x 45)
+#   %slots_percent% -> percentuale di riempimento del deposito oggetti (0-100)
+#   %boosters%      -> numero di booster attivi sullo spawner
+#   %delay%         -> ritardo reale di generazione in secondi (booster inclusi)
+#   %range%         -> raggio reale di attivazione in blocchi (booster inclusi)
+# I numeri grandi vengono abbreviati con i suffissi di "number-format" qui sotto (K, M, B, T).
+# Se il deposito o l'XP Vacuum è disattivato, i valori collegati mostrano 0.
 spawnable-status:
-  - "&#4ADE80%type% Spawner"
-  - "&#9CA3AFPuò essere distrutto con %mode%"
-  - "&#9CA3AFAccovacciati e fai clic destro per aprire il menu"
+  - "&#9CA3AF[&#4ADE80%stack%&#9CA3AF] &#4ADE80%type% Spawner"
+  - "&#9CA3AF▪ EXP: &#4ADE80%xp%/%max_xp%"
+  - "&#9CA3AF▪ Oggetti: &#4ADE80%slots_used%/%slots_max%"
   - "%status%"
 
 can_spawn: "&#4ADE80(✓)"
 cannot_spawn: "&#F87171(!)"
+
+number-format:
+  thousand: "K"
+  million: "M"
+  billion: "B"
+  trillion: "T"
 
 # =========================================
 # Impostazioni Ologramma Mob
