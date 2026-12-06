@@ -29,6 +29,7 @@ public final class ConfigMigrator {
         MOVE,
         REMOVE,
         OVERWRITE,
+        ADD,
         APPEND,
         REPLACE,
         RUNNABLE
@@ -159,6 +160,14 @@ public final class ConfigMigrator {
             return list;
         }
 
+        if (element.isJsonObject()) {
+            Map<String, Object> map = new LinkedHashMap<>();
+            for (Map.Entry<String, JsonElement> entry : element.getAsJsonObject().entrySet()) {
+                map.put(entry.getKey(), toObject(entry.getValue()));
+            }
+            return map;
+        }
+
         if (!element.isJsonPrimitive()) return null;
 
         JsonPrimitive primitive = element.getAsJsonPrimitive();
@@ -190,6 +199,7 @@ public final class ConfigMigrator {
             case MOVE -> move(yaml, change);
             case REMOVE -> remove(yaml, change.path);
             case OVERWRITE -> overwrite(yaml, change);
+            case ADD -> add(yaml, change);
             case APPEND -> append(yaml, change);
             case REPLACE -> replace(yaml, change);
             case RUNNABLE -> runnable(plugin, yaml, change);
@@ -236,6 +246,25 @@ public final class ConfigMigrator {
     private static boolean overwrite(YamlConfiguration yaml, Change change) {
         if (change.path == null || yaml.get(change.path) == null) return false;
         yaml.set(change.path, change.value);
+        return true;
+    }
+
+    private static boolean add(YamlConfiguration yaml, Change change) {
+        if (change.path == null || change.value == null) return false;
+        return addValue(yaml, change.path, change.value);
+    }
+
+    private static boolean addValue(YamlConfiguration yaml, String path, Object value) {
+        if (value instanceof Map<?, ?> map) {
+            boolean changed = false;
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                if (entry.getValue() == null) continue;
+                changed |= addValue(yaml, path + "." + entry.getKey(), entry.getValue());
+            }
+            return changed;
+        }
+        if (yaml.get(path) != null) return false;
+        yaml.set(path, value);
         return true;
     }
 

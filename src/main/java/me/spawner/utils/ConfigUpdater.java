@@ -1,5 +1,6 @@
 package me.spawner.utils;
 
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -12,8 +13,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -53,7 +57,7 @@ public final class ConfigUpdater {
         boolean allUpdated = updateFile(plugin, "config.yml", configFile, changes);
         allUpdated &= updateFile(plugin, "discord.yml", new File(dataFolder, "discord.yml"), changes);
         if (versionChanged) {
-            allUpdated &= updateFile(plugin, "loot.yml", new File(dataFolder, "loot.yml"), changes);
+            allUpdated &= migrateOnly(plugin, "loot.yml", new File(dataFolder, "loot.yml"), changes);
         }
         allUpdated &= updateFile(plugin, "spawner_items.yml", new File(dataFolder, "spawner_items.yml"), changes);
 
@@ -132,6 +136,101 @@ public final class ConfigUpdater {
         try {
             Files.deleteIfExists(new File(dataFolder, ".version").toPath());
         } catch (IOException ignored) {
+        }
+    }
+
+    private static YamlConfiguration loadTemplate(JavaPlugin plugin, String resourceName) {
+        try (InputStream in = plugin.getResource(resourceName)) {
+            if (in == null) return null;
+            return YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    private static Map<String, Object> orderedValues(ConfigurationSection current, ConfigurationSection template, String prefix, Set<String> before) {
+        List<String> keys = new ArrayList<>(current.getKeys(false));
+        List<String> templateKeys = template == null ? new ArrayList<>() : new ArrayList<>(template.getKeys(false));
+
+        List<String> added = new ArrayList<>();
+        for (String key : keys) {
+            if (!before.contains(prefix + key) && templateKeys.contains(key)) {
+                added.add(key);
+            }
+        }
+        keys.removeAll(added);
+        added.sort(Comparator.comparingInt(templateKeys::indexOf));
+
+        for (String key : added) {
+            int position = 0;
+            for (int i = templateKeys.indexOf(key) - 1; i >= 0; i--) {
+                int found = keys.indexOf(templateKeys.get(i));
+                if (found >= 0) {
+                    position = found + 1;
+                    break;
+                }
+            }
+            keys.add(position, key);
+        }
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (String key : keys) {
+            Object value = current.get(key);
+            if (value instanceof ConfigurationSection section) {
+                ConfigurationSection templateSection = template != null && template.isConfigurationSection(key)
+                        ? template.getConfigurationSection(key)
+                        : null;
+                result.put(key, orderedValues(section, templateSection, prefix + key + ".", before));
+            } else {
+                result.put(key, value);
+            }
+        }
+        return result;
+    }
+
+    private static boolean migrateOnly(JavaPlugin plugin, String resourceName, File target, List<ConfigMigrator.Change> changes) {
+        if (!target.exists() || changes.isEmpty()) return true;
+
+        try {
+            List<String> userLines = Files.readAllLines(target.toPath(), StandardCharsets.UTF_8);
+            YamlConfiguration yaml = new YamlConfiguration();
+            try {
+                yaml.loadFromString(String.join("\n", userLines));
+            } catch (Exception e) {
+                plugin.getLogger().warning(target.getName() + " could not be checked and was left untouched: " + e.getMessage());
+                return false;
+            }
+
+            Set<String> before = new HashSet<>(yaml.getKeys(true));
+            int migrated = ConfigMigrator.apply(plugin, resourceName, yaml, changes);
+            if (migrated == 0) return true;
+
+            YamlConfiguration result = yaml;
+            YamlConfiguration template = loadTemplate(plugin, resourceName);
+            if (template != null) {
+                result = new YamlConfiguration();
+                for (Map.Entry<String, Object> entry : orderedValues(yaml, template, "", before).entrySet()) {
+                    result.set(entry.getKey(), entry.getValue());
+                }
+            }
+
+            List<String> output = new ArrayList<>();
+            for (String line : userLines) {
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("#")) {
+                    output.add(line);
+                } else {
+                    break;
+                }
+            }
+            output.addAll(result.saveToString().lines().collect(Collectors.toList()));
+
+            Files.write(target.toPath(), output, StandardCharsets.UTF_8);
+            plugin.getLogger().info("Updated " + target.getName() + " (" + migrated + " migration(s) applied)");
+            return true;
+        } catch (IOException e) {
+            plugin.getLogger().warning("Could not update " + target.getName() + ": " + e.getMessage());
+            return false;
         }
     }
 
