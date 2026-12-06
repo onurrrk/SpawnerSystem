@@ -38,6 +38,7 @@ The language can be easily selected from the **config file**, and all translatio
   - **Auto Slayer:** The spawner does not spawn real mobs. It kills them instantly, gives the loot from `loot.yml` and ignores spawn conditions (light, time of day, free space).
   - **Spawner Storage:** Loot is collected inside the spawner instead of dropping on the ground. Paged storage (up to 100 pages, 45 slots per page).
   - **XP Vacuum:** XP from the kills is stored in the spawner and can be withdrawn from the menu.
+    - The maximum XP a spawner can hold is set with `spawner-storage.max-xp-per-spawner` (**default 1000**, `-1` for unlimited). Merged spawners multiply it with their stack size, and XP above the limit is discarded.
   - Only one player can use a spawner's menu or storage at a time.
   - Optionally drop the stored items and XP when the spawner is broken.
 
@@ -89,6 +90,10 @@ The language can be easily selected from the **config file**, and all translatio
 - **Hologram Mode**
   - Can be enabled or disabled via the config.
   - Displays visual indicators above each spawner (mob and item spawners) and shows its active status.
+  - **Fully customizable lines:** The hologram lines are edited in the language files under `spawnable-status` and support colors, hex colors and placeholders (see the table below).
+  - **Live values:** The hologram updates after every spawn cycle, when XP is withdrawn, when items are taken from the storage and when the stack size changes.
+  - **Short numbers:** Big numbers are shortened automatically (`1.2K`, `19.4K`, `3.5M`). The suffixes (K, M, B, T) can be changed with `number-format` in the language files.
+  - `SeeThrough` (**enabled by default**) shows the hologram through blocks, and `TextShadow` (**enabled by default**) adds a shadow behind the letters.
 
 
 
@@ -99,7 +104,7 @@ The language can be easily selected from the **config file**, and all translatio
   - Fully configurable via the config file.
   - Limit the number of spawners per chunk, with separate limits for mob spawners and item spawners, an optional limit per mob type, and `-1` for unlimited.
   - Limit the number of mobs per chunk, counted per chunk or per spawner (`limit-mode`).
-  - **Chunk Mob Culling:** Mobs above the limit are warned and then removed. Leashed, named and tamed mobs can be protected, and `"ALL"` applies the system to every mob type.
+  - **Chunk Mob Culling** (**disabled by default**): Mobs above the limit are warned and then removed. Leashed, named and tamed mobs can be protected, and `"ALL"` applies the system to every mob type.
 - **Nerf Spawner Mobs**
   - When **nerf-spawner-mobs: true**, mobs spawned from spawners cannot move, target, deal damage, pick up items, and Creepers cannot explode.
 
@@ -112,10 +117,38 @@ The language can be easily selected from the **config file**, and all translatio
   - Spawners are protected from entity explosions, block explosions (beds, TNT) and the Wither.
 - **Automatic Backups & Config Updates**
   - A zip backup of the plugin folder is created when the plugin version changes.
-  - New config, loot and language entries are added automatically without touching your values.
+  - New config and language entries are added automatically without touching your values.
+  - New `loot.yml` entries are added through update migrations, placed at the same position as in the default file. Your own edits and removed entries are never overwritten.
 - **Discord Webhook Integration**
   - **Detailed Logging:** Automatically tracks all spawner breaking and placing events and sends them to your configured Discord channel.
   - **Platform Detection:** Automatically detects and reports whether an action was performed by a **Java** player or a **Bedrock** (Geyser/Floodgate) user.
+## 🏷️ Hologram Placeholders
+Use these placeholders in the `spawnable-status` lines of the language files (`/plugins/SpawnerSystem/languages`):
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%type%` | Mob or item name of the spawner |
+| `%mode%` | The way to break the spawner (classic / advanced) |
+| `%status%` | Working (✓) or blocked (!) indicator |
+| `%stack%` | Number of merged spawners in the block |
+| `%max_stack%` | Maximum stack size (`∞` if unlimited) |
+| `%xp%` | XP stored in the spawner (shortened) |
+| `%max_xp%` | Maximum XP the spawner can hold (`∞` if unlimited) |
+| `%xp_percent%` | How full the XP storage is (0-100) |
+| `%slots_used%` | Used storage slots (shortened) |
+| `%slots_max%` | Total storage slots (shortened) |
+| `%slots_percent%` | How full the item storage is (0-100) |
+| `%boosters%` | Number of active boosters on the spawner |
+| `%delay%` | Real spawn delay in seconds (boosters included) |
+| `%range%` | Real activation range in blocks (boosters included) |
+
+Default hologram:
+```
+[129] Zombie Spawner
+▪ EXP: 19.4K/129K
+▪ Items: 42/5.8K
+(✓)
+```
 ## ⚡ Commands
 
 | Command | Permission | Description | Aliases Usage |
