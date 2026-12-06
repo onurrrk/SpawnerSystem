@@ -466,6 +466,10 @@ public class SpawnerMenu implements Listener {
         if (changed) {
             spawner.update();
             plugin.spawnerSettings().apply(spawner);
+            Hologram menuHologram = plugin.holograms().get(loc);
+            if (menuHologram != null) {
+                menuHologram.updateSpawnerState(spawner);
+            }
             MenuState state = readState(spawner);
             playerActions.add(() -> renderIcons(inventory, state, hasMenuPermission(player)));
         }
@@ -646,7 +650,9 @@ public class SpawnerMenu implements Listener {
         if (totalExp > 0) {
             if (plugin.settings().xpVacuumEnabled && plugin.settings().menuEnabled) {
                 int currentStored = pdc.getOrDefault(STORED_XP_KEY, PersistentDataType.INTEGER, 0);
-                int newStored = (int) Math.min(Integer.MAX_VALUE, (long) currentStored + totalExp);
+                long xpCap = storage.maxXp(spawner);
+                long limit = xpCap < 0 ? Integer.MAX_VALUE : Math.min((long) Integer.MAX_VALUE, xpCap);
+                int newStored = (int) Math.max(currentStored, Math.min(limit, (long) currentStored + totalExp));
                 pdc.set(STORED_XP_KEY, PersistentDataType.INTEGER, newStored);
                 dirty = true;
             } else {
