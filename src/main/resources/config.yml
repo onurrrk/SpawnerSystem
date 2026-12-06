@@ -76,7 +76,13 @@ hologram-distance: 8.0
 # Should holograms be visible through walls?
 # true:  Visible through walls (X-Ray), but entities take visual priority.
 # false: Hidden if blocked by a solid block.
+# Default: true
 SeeThrough: true
+# Should the hologram text have a shadow behind the letters?
+# true:  Letters have a shadow (easier to read on bright backgrounds).
+# false: Letters have no shadow.
+# Default: true
+TextShadow: true
 
 # =========================================
 # Logging Settings
@@ -146,7 +152,7 @@ Spawners:
 # If limit-mode is "spawner", the limit for each mob type in a chunk is max-mobs-per-chunk multiplied by the number of spawners in that chunk (never lower than max-mobs-per-chunk). Mobs above that number are warned and removed after the warning time.
 chunk-mob-culling:
   # Set to true to enable this feature.
-  enabled: true
+  enabled: false
   # The time given for the mob to leave the chunk (in seconds).
   warning-duration-seconds: 20
   # How often the server will check mob density in chunks (in ticks, 20 ticks = 1 second).
@@ -328,6 +334,13 @@ spawner-storage:
   # so 1 page = 45 slots, 2 pages = 90 slots and so on.
   # Allowed values: 1-100
   max-pages: 1
+  # Maximum amount of XP one spawner can hold in its XP Vacuum (used by both V1 and V2).
+  # Merged spawners (see spawner-stacking) multiply it with their stack size.
+  # Example: 1000 with 129 merged spawners = 129000 XP.
+  # XP above the limit is discarded and not stored.
+  # -1 = NO LIMIT (the hologram shows ∞ as the maximum)
+  # Default: 1000
+  max-xp-per-spawner: 1000
 
 # =========================================
 # Spawner Auto Slayer Settings (Sword in the Menu)
