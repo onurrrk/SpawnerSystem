@@ -149,14 +149,6 @@ Use these placeholders in the `spawnable-status` lines of the language files (`/
 | `%boosters%` | Number of active boosters on the spawner |
 | `%delay%` | Real spawn delay in seconds (boosters included) |
 | `%range%` | Real activation range in blocks (boosters included) |
-
-Default hologram:
-```
-[129] Zombie Spawner
-▪ EXP: 19.4K/129K
-▪ Items: 42/5.8K
-(✓)
-```
 ## 🔑 Permissions
 
 | Permission | Default | Description |
