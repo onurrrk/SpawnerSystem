@@ -22,6 +22,7 @@ public final class PluginSettings {
     public volatile boolean wipeStoredXp;
     public volatile boolean ignoreSpawnConditions;
     public volatile int storageMaxPages;
+    public volatile long maxStoredXpPerSpawner;
     public volatile boolean naturalSpawnerBreak;
     public volatile boolean naturalBreakPermissionRequired;
     public volatile boolean boosterEnabled;
@@ -55,6 +56,7 @@ public final class PluginSettings {
     public volatile boolean hologramsEnabled;
     public volatile double hologramVisibleDistance;
     public volatile boolean hologramSeeThrough;
+    public volatile boolean hologramTextShadow;
     public volatile boolean cullingEnabled;
     public volatile int cullingWarnDuration;
     public volatile int cullingCheckInterval;
@@ -106,6 +108,8 @@ public final class PluginSettings {
         }
         ignoreSpawnConditions = menuEnabled && menuV2;
         storageMaxPages = Math.max(1, Math.min(100, cfg.getInt("spawner-storage.max-pages", 1)));
+        long configuredMaxXp = cfg.getLong("spawner-storage.max-xp-per-spawner", 1000L);
+        maxStoredXpPerSpawner = configuredMaxXp < 0 ? -1L : configuredMaxXp;
         naturalSpawnerBreak = cfg.getBoolean("natural-spawner-break", true);
         naturalBreakPermissionRequired = cfg.getBoolean("natural-spawner-break-permission-required", false);
         boosterEnabled = cfg.getBoolean("spawner-booster.enabled", true);
@@ -157,8 +161,9 @@ public final class PluginSettings {
         }
         hologramVisibleDistance = cfg.getDouble("hologram-distance", 8.0);
         hologramSeeThrough = cfg.getBoolean("SeeThrough", true);
+        hologramTextShadow = cfg.getBoolean("TextShadow", true);
 
-        cullingEnabled = cfg.getBoolean("chunk-mob-culling.enabled", true);
+        cullingEnabled = cfg.getBoolean("chunk-mob-culling.enabled", false);
         cullingWarnDuration = cfg.getInt("chunk-mob-culling.warning-duration-seconds", 20);
         cullingCheckInterval = cfg.getInt("chunk-mob-culling.check-interval-ticks", 100);
         cullingIgnoreLeashed = cfg.getBoolean("chunk-mob-culling.ignore-leashed", true);
