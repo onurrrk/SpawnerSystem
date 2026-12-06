@@ -1,8 +1,12 @@
 package me.spawner.hologram;
 
 import me.spawner.Spawner;
+import me.spawner.booster.BoosterManager;
+import me.spawner.config.PluginSettings;
 import me.spawner.config.LanguageManager;
+import me.spawner.storage.SpawnerStorage;
 import me.spawner.utils.ColorUtils;
+import me.spawner.utils.NumberUtils;
 import me.spawner.utils.Scheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -23,7 +27,10 @@ import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -104,6 +111,12 @@ public class Hologram {
     private String cachedTranslatedTypeName;
     private String cachedModeTag;
     private List<String> cachedRawStatusLines;
+    private boolean needsStack;
+    private boolean needsXp;
+    private boolean needsItems;
+    private boolean needsBoosters;
+    private boolean needsTiming;
+    private String[] numberSuffixes = NumberUtils.DEFAULT_SUFFIXES;
 
     private Hologram(Spawner plugin, FileConfiguration languageConfig, CreatureSpawner spawner, LivingEntity targetMob,
                      Location location, double visibleDistance, boolean isMob, List<String> initialText, boolean seeThrough) {
@@ -228,7 +241,7 @@ public class Hologram {
         display.setDefaultBackground(false);
         display.setBackgroundColor(org.bukkit.Color.fromARGB(0, 0, 0, 0));
         display.setSeeThrough(this.seeThrough);
-        display.setShadowed(true);
+        display.setShadowed(plugin.settings().hologramTextShadow);
         display.setPersistent(false);
         display.setBrightness(new Display.Brightness(15, 15));
         display.setCustomName(uniqueIdentifier);
@@ -329,14 +342,16 @@ public class Hologram {
         syncTimings(updatedSpawner);
         this.blocked = false;
         this.lastSpawnTime = System.currentTimeMillis();
-        checkAndUpdateState(true);
+        this.lastSpawnerState = true;
+        pushText(String.join("\n", getHologramLines()));
     }
 
     public void recordBlocked(CreatureSpawner updatedSpawner) {
         this.spawner = updatedSpawner;
         syncTimings(updatedSpawner);
         this.blocked = true;
-        checkAndUpdateState(false);
+        this.lastSpawnerState = false;
+        pushText(String.join("\n", getHologramLines()));
     }
 
     private void checkAndUpdateState(boolean isWorking) {
@@ -447,19 +462,91 @@ public class Hologram {
                     : LanguageManager.entityName(languageConfig, type);
             cachedModeTag = getLangString("mode-tags." + plugin.settings().systemMode);
             cachedRawStatusLines = languageConfig.getStringList("spawnable-status");
+            analyzePlaceholders();
         }
 
         String statusSymbol = lastSpawnerState ? getLangString("can_spawn") : getLangString("cannot_spawn");
+        Map<String, String> dynamic = spawner != null ? dynamicValues() : Collections.emptyMap();
 
         List<String> processedLines = new ArrayList<>(cachedRawStatusLines.size());
         for (String line : cachedRawStatusLines) {
             String processed = line.replace("%type%", cachedTranslatedTypeName)
                     .replace("%mode%", cachedModeTag)
                     .replace("%status%", statusSymbol);
+            for (Map.Entry<String, String> entry : dynamic.entrySet()) {
+                processed = processed.replace(entry.getKey(), entry.getValue());
+            }
             processedLines.add(ColorUtils.color(processed));
         }
 
         return processedLines;
+    }
+
+    private void analyzePlaceholders() {
+        String all = String.join("\n", cachedRawStatusLines);
+        needsStack = all.contains("%stack%") || all.contains("%max_stack%");
+        needsXp = all.contains("%xp%") || all.contains("%max_xp%") || all.contains("%xp_percent%");
+        needsItems = all.contains("%slots_used%") || all.contains("%slots_max%") || all.contains("%slots_percent%");
+        needsBoosters = all.contains("%boosters%");
+        needsTiming = all.contains("%delay%") || all.contains("%range%");
+        numberSuffixes = new String[]{
+                "",
+                languageConfig.getString("number-format.thousand", "K"),
+                languageConfig.getString("number-format.million", "M"),
+                languageConfig.getString("number-format.billion", "B"),
+                languageConfig.getString("number-format.trillion", "T")
+        };
+    }
+
+    private Map<String, String> dynamicValues() {
+        Map<String, String> values = new HashMap<>();
+        PluginSettings settings = plugin.settings();
+        String unlimited = "\u221e";
+
+        if (needsStack) {
+            int size = plugin.stacks().enabled() ? plugin.stacks().size(spawner) : 1;
+            values.put("%stack%", String.valueOf(size));
+            values.put("%max_stack%", plugin.stacks().maxText());
+        }
+
+        if (needsXp) {
+            boolean xpActive = settings.menuEnabled && settings.xpVacuumEnabled;
+            long xp = xpActive ? plugin.storage().storedXp(spawner) : 0L;
+            long maxXp = plugin.storage().maxXp(spawner);
+            values.put("%xp%", NumberUtils.compact(xp, numberSuffixes));
+            values.put("%max_xp%", maxXp < 0 ? unlimited : NumberUtils.compact(maxXp, numberSuffixes));
+            values.put("%xp_percent%", String.valueOf(NumberUtils.percent(xp, maxXp)));
+        }
+
+        if (needsItems) {
+            boolean storageActive = settings.menuEnabled && plugin.storage().enabled();
+            long usedSlots = 0L;
+            long maxSlots = 0L;
+            if (storageActive) {
+                List<SpawnerStorage.Entry> entries = plugin.storage().read(spawner);
+                usedSlots = plugin.storage().usedSlots(entries);
+                maxSlots = plugin.storage().maxSlots(spawner);
+            }
+            values.put("%slots_used%", NumberUtils.compact(usedSlots, numberSuffixes));
+            values.put("%slots_max%", NumberUtils.compact(maxSlots, numberSuffixes));
+            values.put("%slots_percent%", String.valueOf(NumberUtils.percent(usedSlots, maxSlots)));
+        }
+
+        if (needsBoosters) {
+            int count = 0;
+            if (settings.boosterEnabled) {
+                List<BoosterManager.EntryInfo> infos = plugin.boosters().describe(spawner);
+                count = infos == null ? 0 : infos.size();
+            }
+            values.put("%boosters%", String.valueOf(count));
+        }
+
+        if (needsTiming) {
+            values.put("%delay%", NumberUtils.seconds(plugin.spawnerSettings().effectiveDelay(spawner)));
+            values.put("%range%", String.valueOf(plugin.spawnerSettings().effectiveRange(spawner)));
+        }
+
+        return values;
     }
 
     private String getLangString(String path) {
