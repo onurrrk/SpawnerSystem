@@ -128,6 +128,13 @@ public final class SpawnerStorage {
         return maxPages(spawner) * SLOTS_PER_PAGE;
     }
 
+    public long maxXp(CreatureSpawner spawner) {
+        long perSpawner = plugin.settings().maxStoredXpPerSpawner;
+        if (perSpawner < 0) return -1L;
+        long stack = plugin.stacks().enabled() ? plugin.stacks().size(spawner) : 1L;
+        return Math.min((long) Integer.MAX_VALUE, perSpawner * stack);
+    }
+
     public boolean isLocked(List<Entry> entries) {
         return entries instanceof StoredEntries stored && stored.locked;
     }

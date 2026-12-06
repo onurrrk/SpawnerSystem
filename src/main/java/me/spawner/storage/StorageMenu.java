@@ -1,6 +1,7 @@
 package me.spawner.storage;
 
 import me.spawner.Spawner;
+import me.spawner.hologram.Hologram;
 import me.spawner.menu.MenuLocks;
 import me.spawner.utils.ColorUtils;
 import me.spawner.utils.Scheduler;
@@ -348,6 +349,10 @@ public final class StorageMenu implements Listener {
             if (!granted.isEmpty()) {
                 storage.write(spawner, entries);
                 spawner.update();
+                Hologram storageHologram = plugin.holograms().get(holder.location);
+                if (storageHologram != null) {
+                    storageHologram.updateSpawnerState(spawner);
+                }
             }
             SpawnerStorage.Snapshot snapshot = storage.snapshotEntries(entries, storage.maxSlots(spawner));
             int taken = total;
